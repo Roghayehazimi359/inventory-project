@@ -2,7 +2,7 @@
 // ایجاد آرایه محصولات
 
 
-let products = [
+const products = [
 
 // ایجاد آبجکت برای هر محصول
 
@@ -39,7 +39,7 @@ let products = [
         name: "bow",
         price: 300000,
         stock: 0,
-        category:"earing"
+        category:"earring"
     },
 
     
@@ -152,9 +152,13 @@ console.log(products[products.length - 1]);
 // حذف محصول بر اساس آیدی
 
 
-let Index = products.findIndex( product => product.id === 11 ) ; 
+let productIndex = products.findIndex( product => product.id === 11 ) ; 
 
-products.splice(Index , 1 );
+if(productIndex !== -1){
+    
+products.splice(productIndex , 1 );
+
+}
 
 
 
@@ -163,10 +167,12 @@ products.splice(Index , 1 );
 // حذف محصول بر اساس اسم 
 
 
-let Name = products.findIndex( product => product.name === "goldenChamonile");
+let productName = products.findIndex( product => product.name === "goldenChamonile");
 
-products.splice(Name , 1);
+if(productName !== -1){
 
+products.splice(productName , 1);
+}
 
 
 // checking 
@@ -207,28 +213,23 @@ console.log(searchPrice);
 
 // نمایش محصولات موجود 
 
-products.forEach(item =>  {
+products.forEach(product =>  {
 
-    if (item.stock > 0){
+    if (product.stock > 0){
 
-        console.log(item.name)
+        console.log(product.name)
 
+    }
+    else{
+        console.log(product.name)
     }
 });
 
-products.forEach(noItem =>  {
-
-    if (noItem.stock == 0){
-
-        console.log(noItem.name)
-
-    }
-});
 
 
 // مرتب سازی بر اساس قیمت و نشان دادن بر اساس ویژگی مشخص
 
-let sortingPrice = products.sort( (a , b ) => a.price - b.price );
+let sortingPrice = [...products].sort( (a , b ) => a.price - b.price );
 
 sortingPrice.forEach(product => {
 
@@ -307,7 +308,7 @@ let minPrice = products[0].price ;
 let minProduct = products[0];
 
 for(let product of products){
-    if(product.price < minPrice){
+    if(product.Price < minPrice){
 
         minPrice = product.Price;
         minProduct = product;
