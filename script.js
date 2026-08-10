@@ -158,7 +158,12 @@ if(productIndex !== -1){
     
 products.splice(productIndex , 1 );
 
+} else {
+    console.log("Product not found");
 }
+
+
+
 
 
 
@@ -172,20 +177,18 @@ let productName = products.findIndex( product => product.name === "goldenChamoni
 if(productName !== -1){
 
 products.splice(productName , 1);
+}else {
+    console.log("Product not found");
 }
 
 
-// checking 
-
-
-/*
 for ( let i = 0 ; i < products.length ; i ++ ){
     console.log (products[i])
 };
-*/
 
 
-/*
+
+
 
 // جست و جوی محصول 
 
@@ -209,7 +212,7 @@ let searchPrice = products.filter(function(item){
 
 console.log(searchPrice);
 
-*/
+
 
 // نمایش محصولات موجود 
 
@@ -239,7 +242,7 @@ sortingPrice.forEach(product => {
 
 // مرتب سازی براساس حروف الفبا
 
-let sortingNames = products.sort( (a , b) => a.name.localeCompare (b.name) );
+let sortingNames = [...products].sort( (a , b) => a.name.localeCompare (b.name) );
 
 sortingNames.forEach(product => {
 
@@ -308,9 +311,9 @@ let minPrice = products[0].price ;
 let minProduct = products[0];
 
 for(let product of products){
-    if(product.Price < minPrice){
+    if(product.price < minPrice){
 
-        minPrice = product.Price;
+        minPrice = product.price;
         minProduct = product;
     }
 };
