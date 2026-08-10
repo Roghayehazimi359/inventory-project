@@ -82,8 +82,8 @@ let products = [
     {
         id: 9,
         name: "bow",
-        price: 1,
-        stock: 500000,
+        price: 500000,
+        stock: 1,
         category:"set"
     },
 
@@ -102,7 +102,7 @@ let products = [
 
 
 ];
-
+/*
 // نمایش اسم همه محصولات 
 
 for ( let i = 0 ; i < products.length ; i ++ ){
@@ -115,11 +115,13 @@ console.log(products[i].name);
 
 console.log(products[0]);
 
+*/
+
 // ویرایش اطلاعات محصول
 
 products[0].price = 300000;
 
-console.log(products[0]);
+// console.log(products[0]);
 
 
 // افزودن محصول جدید 
@@ -137,7 +139,191 @@ products.push(
     }
 );
 
+/*
+
 // نمایش آیتم آخر 
 
 console.log(products[products.length - 1]);
 
+*/
+
+
+
+// حذف محصول بر اساس آیدی
+
+
+let Index = products.findIndex( product => product.id === 11 ) ; 
+
+products.splice(Index , 1 );
+
+
+
+
+
+// حذف محصول بر اساس اسم 
+
+
+let Name = products.findIndex( product => product.name === "goldenChamonile");
+
+products.splice(Name , 1);
+
+
+
+// checking 
+
+
+/*
+for ( let i = 0 ; i < products.length ; i ++ ){
+    console.log (products[i])
+};
+*/
+
+
+/*
+
+// جست و جوی محصول 
+
+let searchName = products.filter(function(item){
+
+    return item.category === "necklace";
+
+
+});
+
+console.log(searchName);
+
+
+// جست و جو بر اساس قیمت محصولات
+
+let searchPrice = products.filter(function(item){
+
+    return item.price >= 150000 ;
+
+});
+
+console.log(searchPrice);
+
+*/
+
+// نمایش محصولات موجود 
+
+products.forEach(item =>  {
+
+    if (item.stock > 0){
+
+        console.log(item.name)
+
+    }
+});
+
+products.forEach(noItem =>  {
+
+    if (noItem.stock == 0){
+
+        console.log(noItem.name)
+
+    }
+});
+
+
+// مرتب سازی بر اساس قیمت و نشان دادن بر اساس ویژگی مشخص
+
+let sortingPrice = products.sort( (a , b ) => a.price - b.price );
+
+sortingPrice.forEach(product => {
+
+    console.log(product.id)
+
+});
+
+// مرتب سازی براساس حروف الفبا
+
+let sortingNames = products.sort( (a , b) => a.name.localeCompare (b.name) );
+
+sortingNames.forEach(product => {
+
+    console.log(product.name)
+
+})
+
+// محاسبه ارزش کل انبار
+let total = 0;
+
+for ( let product of products ){
+    total += product.price * product.stock ;
+}
+
+console.log("total : " + total);
+
+// محاسبه ارزش دسته بندی خاصی از محصولات 
+
+let totalC = 0;
+
+let categoryToSearch = "necklace";
+
+    for(let product of products){
+
+        if(product.category === categoryToSearch ){
+            totalC += product.price * product.stock ;
+        }
+    };
+
+console.log("total of category : " + totalC);
+
+// محاسبه ارزش یه محصول خاص
+
+let totalN = 0 ;
+
+let nameToSearch = "bow" ;
+
+for (let product of products){
+
+    if(product.name === nameToSearch ){
+        totalN += product.price * product.stock;
+    }
+};
+
+console.log("total of bow : " + totalN );
+
+// پیدا کردن گران ترین محصول و نمایش تمام اطلاعات آن 
+
+let maxPrice = 0 ;
+let maxProduct ;
+
+
+for(let product of products){
+
+    if(product.price > maxPrice){
+
+        maxPrice = product.price ;
+        maxProduct = product ;
+    }
+};
+console.log(maxProduct);
+
+// پیدا کردن ارزان ترین محصول و نمایش تمام اطلاعات آن 
+
+let minPrice = products[0].price ;
+let minProduct = products[0];
+
+for(let product of products){
+    if(product.price < minPrice){
+
+        minPrice = product.Price;
+        minProduct = product;
+    }
+};
+
+console.log(minProduct);
+
+// شمارش محصولات 
+
+let totalStock = 0 ;
+
+for(let i =0 ; i < products.length ; i++){
+
+    totalStock += products[i].stock ;
+
+};
+
+console.log(totalStock);
