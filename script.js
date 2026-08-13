@@ -1,8 +1,5 @@
-// ایجاد آرایه محصولات
 
 const products = [
-
-// ایجاد آبجکت برای هر محصول
 
     {
         id: 1,
@@ -85,130 +82,249 @@ const products = [
     },
 ];
 
-// نمایش اسم همه محصولات 
-for ( let i = 0 ; i < products.length ; i ++ ){ 
-    console.log(products[i].name);
-}
 
-//نمایش همه اطلاعات یک محصول 
-console.log(products[0]);
 
-// ویرایش اطلاعات محصول
-products[0].price = 300000;
-
-// افزودن محصول جدید 
-products.push(
-    {   
-        id: 11,
-        name: "greyChamonile",
-        price: 300000,
-        stock: 1,
-        category:"set"
+function showAllProducts(products){
+    for(let product of products){
+        console.log(product.category + " : " + product.name )
     }
-);
-
-// نمایش آیتم آخر 
-console.log(products[products.length - 1]);
-
-// حذف محصول بر اساس آیدی
-let productId = products.findIndex( product => product.id === 10 );
-    if(productId !== -1){
-        products.splice(productId , 1);
-    }
-    else {
-        console.log("Product not found");
-    }
-
-// نمایش محصولات
-for ( let i = 0 ; i < products.length ; i ++ ){
-    console.log (products[i])
 };
 
-// جست و جوی محصول 
-let searchName = products.filter(function(item){
-    return item.category === "necklace";
-});
-console.log(searchName);
+showAllProducts(products);
 
-// جست و جو بر اساس قیمت محصولات
-let searchPrice = products.filter(function(item){
-    return item.price >= 150000 ;
-});
-console.log(searchPrice);
 
-// نمایش محصولات موجود 
-products.forEach(product =>  {
-    if (product.stock > 0){
-        console.log(product.name)
-    }
-});
 
-// مرتب سازی بر اساس قیمت
-let sortingPrice = [...products].sort( (a , b ) => a.price - b.price );
-
-sortingPrice.forEach(product => {
-    console.log(product.id)
-});
-
-// مرتب سازی براساس حروف الفبا
-let sortingNames = [...products].sort( (a , b) => a.name.localeCompare (b.name) );
-
-sortingNames.forEach(product => {
-    console.log(product.name)
-});
-
-// محاسبه ارزش کل انبار
-let total = 0;
-for ( let product of products ){
-    total += product.price * product.stock ;
-}
-console.log("total : " + total);
-
-// محاسبه ارزش دسته بندی خاصی از محصولات 
-let totalC = 0;
-let categoryToSearch = "necklace";
+function showProductById(id){
     for(let product of products){
-        if(product.category === categoryToSearch ){
-            totalC += product.price * product.stock ;
+        if(id === product.id){
+            console.log("name of this product is : " + product.name);
+            console.log("and the category of this product is : " + product.category);
+        }
+    }   
+};
+
+showProductById(2);
+
+
+
+function editProductInfo(id , newName){
+    for(let product of products){
+        if(id === product.id){
+            product.name = newName ;
+        }
+    }
+    return newName;
+};
+
+editProductInfo(3 , "roghayeh");
+
+
+
+function addNewProduct(){
+    products.push(
+        {   
+            id: 11,
+            name: "greyChamonile",
+            price: 300000,
+            stock: 1,
+            category:"set"
+        }
+    );
+};
+
+addNewProduct();
+
+
+
+function showLastProduct(){
+    console.log(products[products.length - 1]);
+}
+
+showLastProduct();
+
+
+
+function deleteProductById(id){
+    let productIndex = products.findIndex( product => product.id === id );
+        if(productIndex !== -1){
+            products.splice(productIndex , 1);
+        }
+        else {
+            console.log("Product not found");
+        }
+};
+
+deleteProductById(1);
+
+
+
+function searchProductsByName(name){
+    let searchResult = products.filter(function(item){
+        return item.name === name;
+    });
+    console.log(searchResult);
+};
+
+searchProductsByName("golden");
+
+
+
+function searchProductsByPrice(x){
+
+        let searchPrice = products.filter(function(item){
+        return item.price >= x ;
+    });
+
+    console.log(searchPrice);
+
+};
+
+console.log("products with more than 200000 price : ");
+searchProductsByPrice(200000);
+
+
+
+function showAvailableProducts(id){
+    for(let product of products){ 
+        if(product.id === id){
+            if(product.stock > 0){
+                console.log(" Product is Available ");
+            }else{
+                console.log(" Product is not Available ");
+            }
+        return ;
+
+        }
+    }
+    console.log("Product not found . ");
+};
+
+showAvailableProducts(5);
+
+
+
+function sortProductsByPrice(){
+
+    let sortedProductsByPrice = [...products].sort( (a , b ) => a.price - b.price );
+
+    sortedProductsByPrice.forEach(product => {
+        console.log(product.name + " " + product.category + " : " + product.price);
+    });
+
+};
+
+console.log("sorted products based on price : " );
+sortProductsByPrice();
+
+
+
+function sortProductsByName(){
+
+    let sortedProductsByName = [...products].sort( (a , b) => a.name.localeCompare (b.name) );
+        sortedProductsByName.forEach(product => {
+            console.log(product.name + " " + product.category)
+        });
+};
+
+console.log("sorted products based on name : " );
+sortProductsByName();
+
+
+
+function calcTotalValue(){
+    let totalValue = 0;
+
+        for (let product of products ){
+            totalValue += product.price * product.stock ;
+        }
+
+    console.log("total value of all products: " + totalValue);
+};
+
+calcTotalValue();
+
+
+
+function calcCategoryValue(category){
+
+    let categoryValue = 0 ;
+        for(let product of products){
+            if(product.category === category){
+                categoryValue += product.price * product.stock ;
+            }
+        }
+
+    console.log("total value of " + category +  " : "  + categoryValue);
+};
+
+calcCategoryValue("bracelet");
+
+
+
+function calcProductValue(name , category){
+
+    let productValue = 0 ;
+
+        for(let product of products){
+            if(product.name === name & product.category === category ){
+                productValue += product.price * product.stock;
+            }
+        }
+
+    console.log("the value of " + name + " of " + category + "s" + " is : " + productValue );
+};
+
+calcProductValue("bow" , "bracelet");
+
+
+
+function findExpensiveProduct(){
+        
+    let maxPrice = 0 ;
+    let expensiveProduct ;
+        
+        for(let product of products){
+            if(product.price > maxPrice){
+                maxPrice = product.price ;
+                expensiveProduct = product ;
+            }
+        };
+
+    console.log( "the most expensive product is : " , expensiveProduct);
+};
+
+findExpensiveProduct();
+
+
+
+function findCheapProduct(){
+
+    let minPrice = products[0].price ;
+    let cheapProduct = products[0];
+    
+    for(let product of products){
+        if(product.price < minPrice){
+            minPrice = product.price;
+            cheapProduct = product;
         }
     };
-console.log("total of category : " + totalC);
 
-// محاسبه ارزش یه محصول خاص
-let totalN = 0 ;
-let nameToSearch = "bow" ;
-for (let product of products){
-    if(product.name === nameToSearch ){
-        totalN += product.price * product.stock;
-    }
+    console.log( "the cheapest product is : " , cheapProduct);
 };
-console.log("total of bow : " + totalN );
 
-// پیدا کردن گران ترین محصول و نمایش تمام اطلاعات آن 
-let maxPrice = 0 ;
-let maxProduct ;
-for(let product of products){
-    if(product.price > maxPrice){
-        maxPrice = product.price ;
-        maxProduct = product ;
-    }
-};
-console.log(maxProduct);
+findCheapProduct();
 
-// پیدا کردن ارزان ترین محصول و نمایش تمام اطلاعات آن 
-let minPrice = products[0].price ;
-let minProduct = products[0];
-for(let product of products){
-    if(product.price < minPrice){
-        minPrice = product.price;
-        minProduct = product;
-    }
-};
-console.log(minProduct);
 
-// شمارش محصولات 
-let totalStock = 0 ;
-for(let i =0 ; i < products.length ; i++){
-    totalStock += products[i].stock ;
+
+function countProducts(){
+
+    let totalStock = 0 ;
+
+        for(let i =0 ; i < products.length ; i++){
+            totalStock += products[i].stock ;
+        };
+
+    console.log( "Quantity of all products : " + totalStock);
 };
-console.log(totalStock);
+
+countProducts();
