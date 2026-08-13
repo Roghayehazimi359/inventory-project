@@ -111,18 +111,9 @@ products.push(
 console.log(products[products.length - 1]);
 
 // حذف محصول بر اساس آیدی
-let productIndex = products.findIndex( product => product.id === 11 ) ; 
-    if(productIndex !== -1){
-        products.splice(productIndex , 1 );
-    }
-    else {
-        console.log("Product not found");
-    }
-
-// حذف محصول بر اساس اسم 
-let productName = products.findIndex( product => product.name === "goldenChamonile");
-    if(productName !== -1){
-        products.splice(productName , 1);
+let productId = products.findIndex( product => product.id === 10 );
+    if(productId !== -1){
+        products.splice(productId , 1);
     }
     else {
         console.log("Product not found");
@@ -150,9 +141,6 @@ products.forEach(product =>  {
     if (product.stock > 0){
         console.log(product.name)
     }
-    else{
-        console.log(product.name)
-    }
 });
 
 // مرتب سازی بر اساس قیمت
@@ -167,7 +155,7 @@ let sortingNames = [...products].sort( (a , b) => a.name.localeCompare (b.name) 
 
 sortingNames.forEach(product => {
     console.log(product.name)
-})
+});
 
 // محاسبه ارزش کل انبار
 let total = 0;
