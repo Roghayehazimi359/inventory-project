@@ -94,17 +94,12 @@ const products = [
     },
 ];
 
-
-
 function showAllProducts(products){
     for(let product of products){
         console.log(product.category + " : " + product.name )
     }
 };
-
 // showAllProducts(products);
-
-
 
 function showProductById(id){
     for(let product of products){
@@ -114,10 +109,16 @@ function showProductById(id){
         }
     }   
 };
-
 // showProductById(2);
 
-
+function showProductsByCategory(category){
+    for(let product of products){
+        if(product.category === category){
+            console.log(product);
+        }
+    }
+};
+// showProductsByCategory("set");
 
 function editProductInfo(id , newName){
     let product;
@@ -126,13 +127,9 @@ function editProductInfo(id , newName){
                 product.name = newName ;
             }
         }
-
     return product;
 };
-
 // editProductInfo(3 , "moon");
-
-
 
 function addNewProduct(id , name , price , stock , category){
     const newProduct=(
@@ -144,24 +141,19 @@ function addNewProduct(id , name , price , stock , category){
             category
         }
     );
-
+    if(products.some(product => product.id === id)){
+        return "this product already exist . ";
+    }
     products.push(newProduct);
-
     return newProduct;
 };
-
-let product = addNewProduct(11 , "greyChamonile" , 300000 , 1 , "set" );
-// console.log(product);
-
-
+let product = addNewProduct(2 , "greyChamonile" , 300000 , 1 , "set" );
+//console.log(product);
 
 function showLastProduct(){
     console.log(products[products.length - 1]);
 }
-
 // showLastProduct();
-
-
 
 function deleteProductById(id){
     let productIndex = products.findIndex( product => product.id === id );
@@ -172,36 +164,25 @@ function deleteProductById(id){
             console.log("Product not found");
         }
 };
-
 // deleteProductById(1);
 
-
-
 function searchProductsByName(name){
+    let lowerName = name.toLocaleLowerCase();
     let searchResult = products.filter(function(item){
-        return item.name === name;
+        return item.name.toLocaleLowerCase() === lowerName;
     });
-    return searchResult;
+    console.log(searchResult);
 };
-
-// searchProductsByName("golden");
-
-
+// searchProductsByName("Golden");
 
 function searchProductsByPrice(x){
-
         let searchPrice = products.filter(function(item){
         return item.price >= x ;
     });
-
     return searchPrice;
-
 };
-
 // console.log("products with more than 200000 price : ");
 // searchProductsByPrice(200000);
-
-
 
 function showAvailableProducts(id){
     for(let product of products){ 
@@ -212,141 +193,121 @@ function showAvailableProducts(id){
                 console.log(" Product is not Available ");
             }
         return ;
-
         }
     }
     console.log("Product not found . ");
 };
-
 // showAvailableProducts(5);
 
-
-
 function sortProductsByPrice(){
-
     let sortedProductsByPrice = [...products].sort( (a , b ) => a.price - b.price );
-
     sortedProductsByPrice.forEach(product => {
         console.log(product.name + " " + product.category + " : " + product.price);
     });
-
 };
-
 // console.log("sorted products based on price : " );
 // sortProductsByPrice();
 
-
-
 function sortProductsByName(){
-
     let sortedProductsByName = [...products].sort( (a , b) => a.name.localeCompare (b.name) );
         sortedProductsByName.forEach(product => {
             console.log(product.name + " " + product.category)
         });
 };
-
 // console.log("sorted products based on name : " );
 // sortProductsByName();
 
-
-
 function calcTotalValue(){
     let totalValue = 0;
-
         for (let product of products ){
             totalValue += product.price * product.stock ;
         }
-
     console.log("total value of all products: " + totalValue);
 };
-
 // calcTotalValue();
 
-
-
 function calcCategoryValue(category){
-
     let categoryValue = 0 ;
         for(let product of products){
             if(product.category === category){
                 categoryValue += product.price * product.stock ;
             }
         }
-
     console.log("total value of " + category +  " : "  + categoryValue);
 };
-
 // calcCategoryValue("bracelet");
 
-
-
 function calcProductValue(name , category){
-
     let productValue = 0 ;
-
         for(let product of products){
             if(product.name === name && product.category === category ){
                 productValue += product.price * product.stock;
             }
         }
-
     console.log("the value of " + name + " of " + category + "s" + " is : " + productValue );
 };
-
 // calcProductValue("bow" , "bracelet");
 
-
-
-function findExpensiveProduct(){
-        
+function findExpensiveProduct(){    
     let maxPrice = 0 ;
-    let expensiveProduct ;
-        
+    let expensiveProduct ;    
         for(let product of products){
             if(product.price > maxPrice){
                 maxPrice = product.price ;
                 expensiveProduct = product ;
             }
         };
-
     return expensiveProduct;
 };
-
 // console.log(findExpensiveProduct());
 
-
-
 function findCheapProduct(){
-
     let minPrice = products[0].price ;
-    let cheapProduct = products[0];
-    
+    let cheapProduct = products[0]; 
     for(let product of products){
         if(product.price < minPrice){
             minPrice = product.price;
             cheapProduct = product;
         }
     };
-
     return cheapProduct;
 };
-
 // console.log(findCheapProduct());
 
-
-
 function countProducts(){
-
     let totalStock = 0 ;
-
         for(let i =0 ; i < products.length ; i++){
             totalStock += products[i].stock ;
         };
-
     console.log( "Quantity of all products : " + totalStock);
 };
-
 // countProducts();
+
+function countProductsByCategory(){
+    let categories = new Set();
+    for (let product of products) {
+        categories.add(product.category);
+    }
+    for(let category of categories){
+        let count = 0 ;
+        for(let product of products){
+            if(product.category === category){
+                count ++ ;
+            }
+        }
+        console.log(category + " : " + count);
+    }
+};
+// countProductsByCategory();
+
+function calcAverageProductPrice(){
+    let totalPriceOfProducts = 0 ;
+    for(let product of products){
+        totalPriceOfProducts += product.price;
+    }
+    console.log(totalPriceOfProducts / products.length);
+};
+// calcAverageProductPrice();
 
 
 /* menu */
@@ -356,40 +317,31 @@ let x = 8 ;
 console.log("the request is : " + x );
 
 switch(x){
-
     case 1 :
         showAllProducts(products);
         break;
-
     case 2 :
         showAvailableProducts(5);
         break;
-    
     case 3 :
         console.log("sorted products based on price : " );
         sortProductsByPrice();
         break;
-
     case 4 :
         calcTotalValue();
         break;
-
     case 5 :
         calcProductValue("bow" , "bracelet");
         break;
-
     case 6 :
         console.log(findExpensiveProduct());
         break;
-
     case 7 :
         console.log(findCheapProduct());
         break;
-
     case 8 :
         countProducts();
         break;
-
     default:
         console.log(" not found... ");
 };
